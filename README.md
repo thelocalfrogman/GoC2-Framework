@@ -1,6 +1,8 @@
 # GoC2C-Framework
 
-Small overview of the project and give much credit to Faan Rossouw
+Note for anyone interested; Don't take this as a representation of my skills in Go, I simply followed [Faan Rossouw's](https://www.faanross.com/) lead in his workshop [Let’s Build a Simple C2 in Golang and Vue.js](https://www.faanross.com/antisyphon/workshop/moc/). While I do plan to explore developing more tools with Go in the future. This is here to show off my understanding of how a C2 framework and network applications in general function - and to give others a deeper understanding of how Command and Control frameworks function to further their own understanding. All credit for the code written should go to [Faan Rossouw's](https://www.faanross.com/) and anyone interested should 100% check out his workshop.
+
+Small overview of the project...
 
 ## What is a C2 (Command and Control) Framework?
 
