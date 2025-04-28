@@ -28,3 +28,5 @@ The solution to this is UUID's
 ### 3rd Party Library's Used
 - Chi
     - I am no expert in Go's standard or 3rd party libraries but Faan Ross used the Chi library as the router for this project as it offers fine-grained control over middleware implementation. (Middleware is code that sits between the listener accepting the connection and the handler actually processing the request - Like an extra step that can handle authentication, encrypting/decrypting communication, checking or modifying something about the request or response; Things like that)
+- Gorilla
+    - Web Socket

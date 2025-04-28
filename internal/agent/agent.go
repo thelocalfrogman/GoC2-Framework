@@ -35,7 +35,7 @@ func NewAgent(config *config.Config) *Agent {
 
 // Start - Creating a method you can call on the instance of the struct
 func (a *Agent) Start() error { // "error" is there so that this function can return errors if needed
-	if a.running {              // Check if the agent is already running
+	if a.running { // Check if the agent is already running
 		return fmt.Errorf("Already Running.")
 	}
 	a.running = true // Set it to run
