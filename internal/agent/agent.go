@@ -35,7 +35,7 @@ func NewAgent(config *config.Config) *Agent {
 
 // Start - Creating a method you can call on the instance of the struct
 func (a *Agent) Start() error { // "error" is there so that this function can return errors if needed
-	if a.running { // Check if the agent is already running
+	if a.running {              // Check if the agent is already running
 		return fmt.Errorf("Already Running.")
 	}
 	a.running = true // Set it to run
@@ -122,24 +122,27 @@ func (a *Agent) GetTargetAddress() string {
 }
 
 func (a *Agent) SendRequest(endpoint string) (*http.Response, error) {
-	if !a.connected { // If not connected...
-		return nil, fmt.Errorf("Agent not running.")
+	if !a.connected {
+		return nil, fmt.Errorf("Agent not connected")
 	}
 
-	url := fmt.Sprintf("http://%s%s/", a.GetTargetAddress(), endpoint)
+	url := fmt.Sprintf("http://%s%s", a.GetTargetAddress(), endpoint)
+
 	req, err := http.NewRequest("GET", url, nil) // Create new request
 	if err != nil {
-		return nil, fmt.Errorf("Error creating request: %s", err)
+		return nil, fmt.Errorf("Error creating request: %v\n", err)
 	}
 
-	req.Header.Set("User-Agent", "Mozilla/5.0") // Manipulates the User-Agent value, part of the request to Mozilla/5.0 as a way of identifying the agent to the server in the future
+	req.Header.Set("User-Agent", "Mozilla/5.0")      // Manipulates the User-Agent value, part of the request to Mozilla/5.0 as a way of identifying the agent to the server in the future
+	req.Header.Set("X-Agent-ID", a.Config.AgentUUID) // Will send this agents UUID along with every request for the server to recognise it - You would change this to something less obvious if actually deploying
 
 	resp, err := a.client.Do(req) // Send request
 	if err != nil {
 		a.connected = false
-		return nil, fmt.Errorf("Error sending request: %s", err)
+		return nil, fmt.Errorf("Error connecting to agent: %v\n", err)
 	}
 	return resp, nil
+
 }
 
 func (a *Agent) CalculateSleepWithJitter() time.Duration {
