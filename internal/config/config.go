@@ -21,7 +21,7 @@ func NewConfig() *Config { // This is a constructor, that when called later, wil
 	return &Config{
 		// Sets some default values for the struct to have - These can be changed when called upon later
 		TargetHost: "127.0.0.1",
-		TargetPort: "8080",
+		TargetPort: "7777",
 
 		RequestTimeout: 30 * time.Second,
 

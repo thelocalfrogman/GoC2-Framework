@@ -13,7 +13,7 @@ import (
 
 // The interface and port the listener will bind to
 const serverAddr = "127.0.0.1" // 127.0.0.1 for testing locally
-const serverPort = "8080"
+const serverPort = "7777"
 
 func main() {
 
